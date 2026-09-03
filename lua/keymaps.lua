@@ -68,4 +68,6 @@ vim.keymap.set('n', '<Tab>', ':bnext<CR>', { desc = 'Next buffer' })
 vim.keymap.set('n', '<S-Tab>', ':bprev<CR>', { desc = 'Previous buffer' })
 vim.keymap.set('n', '<C-x>', ':bdel<CR>', { desc = 'Delete current buffer' })
 
+vim.keymap.set('n', '<leader>bo', ':<c-u>%bd|e#|bd#<cr>', { desc = 'Close other buffers' })
+
 -- vim: ts=2 sts=2 sw=2 et

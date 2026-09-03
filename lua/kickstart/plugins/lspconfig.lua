@@ -20,6 +20,9 @@ return {
       'mason-org/mason-lspconfig.nvim',
       'WhoIsSethDaniel/mason-tool-installer.nvim',
 
+      -- Yaml companion, needed for yamlls
+      { 'mosheavni/yaml-companion.nvim' },
+
       -- Useful status updates for LSP.
       { 'j-hui/fidget.nvim', opts = {} },
     },
@@ -117,6 +120,21 @@ return {
         end,
       })
 
+      local yamlls_cfg = require('yaml-companion').setup {
+        builtin_matchers = {
+          kubernetes = { enabled = true },
+        },
+        lspconfig = {
+          settings = {
+            yaml = {
+              validate = true,
+              completion = true,
+              hover = true,
+            },
+          },
+        },
+      }
+
       -- Enable the following language servers
       --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
       --  See `:help lsp-config` for information about keys and how to configure
@@ -131,6 +149,7 @@ return {
           cmd = { '/home/vincent/.zvm/master/zls' },
         },
         rust_analyzer = {},
+
         -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
         --
         -- Some languages (like typescript) have entire language plugins that can be useful:
@@ -144,6 +163,8 @@ return {
         basedpyright = {},
         -- ty = {},
         ruff = {},
+
+        yamlls = yamlls_cfg,
 
         -- Special Lua Config, as recommended by neovim help docs
         lua_ls = {
