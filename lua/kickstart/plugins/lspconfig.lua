@@ -140,6 +140,7 @@ return {
       --  See `:help lsp-config` for information about keys and how to configure
       ---@type table<string, vim.lsp.Config>
       local servers = {
+        ada_ls = {},
         clangd = {},
         -- astro = {},
         -- nil_ls = {},
